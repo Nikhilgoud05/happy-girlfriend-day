@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Girlfriend Day</title>
+<meta name="description" content="A little corner of the internet made just for you.">
+
+<!-- Google Fonts: a restrained serif for the voice of the page, a soft sans for everything else -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Welcome screen — shown first, dismissed by the visitor -->
+<div id="welcomeScreen" class="welcome-screen">
+  <div class="welcome-content">
+    <div class="welcome-heart" aria-hidden="true">❤️</div>
+    <h1>Hi Chandu,</h1>
+    <p class="welcome-text">I made something just for you.</p>
+    <p class="welcome-sub">Happy Girlfriend Day ❤️</p>
+    <p class="welcome-small">
+      Whenever you're ready, let's take a little walk through our memories together.
+    </p>
+    <button id="startStory" class="welcome-btn">Begin Our Story</button>
+  </div>
+</div>
+
+<!-- Scroll progress rendered as a growing garland of tiny hearts, not a generic bar -->
+<div class="garland" aria-hidden="true">
+  <div class="garland-fill" id="garlandFill"></div>
+</div>
+
+<!-- Floating music toggle -->
+<button class="music-btn" id="musicBtn" aria-label="Play background music" aria-pressed="false">
+  <svg id="musicIconOff" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+  <span class="music-dot" id="musicDot" aria-hidden="true"></span>
+</button>
+<audio id="bgMusic" src="music/song.mp3" loop preload="none"></audio>
+
+<!-- Ambient floating hearts, shared background layer -->
+<div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">for you, today</p>
+    <h1 class="hero-title">Happy Girlfriend Day ❤️ | For Chandu <span class="heart-glyph">❤️</span></h1>
+    <p class="hero-subtitle">&ldquo;Thank you for making ordinary days feel special.&rdquo;</p>
+    <a href="#story" class="btn btn-primary" id="beginBtn">
+      <span>Begin Our Story</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">
+    <span></span>
+  </div>
+</section>
+
+<!-- ================= OUR STORY (photos + videos, one memory at a time) ================= -->
+<!-- Mixed-media slider. Memories come from STORY_DATA in script.js -->
+<section class="section" id="story">
+  <div class="section-inner narrow center">
+    <p class="eyebrow center">chapter one</p>
+    <h2 class="section-title center">Our Memories <span class="heart-glyph">❤️</span></h2>
+    <div class="slider story-slider" id="storySlider">
+      <figure class="story-frame" id="storyFrame">
+        <img id="storyImg" alt="" loading="lazy">
+        <video id="storyVideo" muted playsinline controls></video>
+      </figure>
+      <p class="slider-caption" id="storyCaption"></p>
+      <div class="slider-controls">
+        <button class="slider-btn" id="storyPrev" aria-label="Previous memory">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
+          Previous
+        </button>
+        <span class="slider-counter" id="storyCounter">1 / 1</span>
+        <button class="slider-btn" id="storyNext" aria-label="Next memory">
+          Next
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox (photo memories only) -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close image">&times;</button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<!-- ================= TRANSITION ================= -->
+<section class="section section-transition" id="transition">
+  <div class="section-inner narrow center">
+    <p class="transition-line">Every memory reminded me&hellip;</p>
+    <p class="transition-line transition-highlight">why I fell for you.</p>
+    <div class="transition-heart" aria-hidden="true">❤️</div>
+  </div>
+</section>
+
+<!-- ================= WHAT I LOVE ABOUT YOU ================= -->
+<!-- Single-card slider. Messages come from LOVE_DATA in script.js -->
+<section class="section" id="love">
+  <div class="section-inner narrow center">
+    <p class="eyebrow center">chapter two</p>
+    <h2 class="section-title center">What I Admire About You <span class="heart-glyph">❤️</span></h2>
+    <div class="slider" id="loveSlider">
+      <div class="love-card" id="loveCard">
+        <span class="love-icon" id="loveIcon"></span>
+        <p id="loveText"></p>
+      </div>
+      <div class="slider-controls">
+        <button class="slider-btn" id="lovePrev" aria-label="Previous">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
+          Previous
+        </button>
+        <span class="slider-counter" id="loveCounter">1 / 1</span>
+        <button class="slider-btn" id="loveNext" aria-label="Next">
+          Next
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= A LITTLE MESSAGE ================= -->
+<section class="section section-message" id="message">
+  <div class="section-inner narrow">
+    <p class="eyebrow center">a little message</p>
+    <p class="message-text">
+      &ldquo;You don't owe the world perfection. You deserve laughter, calm mornings,
+      genuine smiles, and someone who celebrates who you are. I don't want to be
+      compared to anyone, and I'm not trying to replace anything — I just want to
+      be someone who makes your day a little lighter, and your heart a little more
+      at ease. I hope I can always be someone who brings you peace. I want us to build slow, beautiful,
+      unhurried memories together, at exactly the pace that feels right for you.
+      I hope I can be one of the reasons your heart feels a little lighter each day.&rdquo;
+    </p>
+  </div>
+</section>
+
+<!-- ================= QUOTES CAROUSEL ================= -->
+<section class="section section-alt" id="quotes">
+  <div class="section-inner narrow center">
+    <p class="eyebrow center">little truths</p>
+    <div class="carousel" id="carousel">
+      <p class="carousel-quote active">&ldquo;Home isn't always a place. Sometimes it's a person.&rdquo;</p>
+      <p class="carousel-quote">&ldquo;Some people arrive quietly and slowly become your favorite chapter.&rdquo;</p>
+      <p class="carousel-quote">&ldquo;The best relationships feel peaceful, not complicated.&rdquo;</p>
+      <p class="carousel-quote">&ldquo;I don't promise perfect days. I promise you'll never face them alone.&rdquo;</p>
+      <p class="carousel-quote">&ldquo;Your smile has quietly become my favorite view.&rdquo;</p>
+    </div>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </div>
+</section>
+
+<!-- ================= FINAL SURPRISE ================= -->
+<section class="section section-final" id="final">
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="section-inner center">
+    <div class="glow-heart" aria-hidden="true">❤️</div>
+
+    <h2 class="final-title">Happy Girlfriend Day ❤️</h2>
+
+    <p class="final-line">
+      Thank you for taking the time to see this.<br>
+      I hope it made you smile.
+    </p>
+
+    <p class="final-line small" style="opacity:.75;">
+      Whether our story becomes something more or simply remains
+      a beautiful memory, I'm grateful that I got to share this with you.
+    </p>
+
+    <p class="final-line small">
+      — Nikhil ❤️
+    </p>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>made with care, just for you</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
